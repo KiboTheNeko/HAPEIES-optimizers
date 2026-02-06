@@ -1,0 +1,100 @@
+# Experiment Configuration
+# Default settings for HAPIES v4 experiments
+
+experiment:
+  name: "hapiies_default"
+  seed: 42
+  device: "auto"  # auto, cpu, cuda
+  
+# Dataset Configuration
+dataset:
+  name: "imagenet"  # imagenet, cifar10, cifar100, custom
+  root: "./data"
+  train_transform: "default"
+  val_transform: "default"
+  num_workers: 4
+  batch_size: 128
+  
+# Model Configuration
+model:
+  name: "resnet50"  # resnet18, resnet34, resnet50, resnet101, mobilenet_v2, efficientnet_b0
+  pretrained: true
+  num_classes: 1000
+  
+# Training Configuration
+training:
+  epochs: 100
+  optimizer: "sgd"  # sgd, adam, adamw
+  learning_rate: 0.1
+  momentum: 0.9
+  weight_decay: 1e-4
+  scheduler: "cosine"  # cosine, step, multistep
+  warmup_epochs: 5
+  label_smoothing: 0.1
+  mixup_alpha: 0.2
+  
+# Pruning Configuration
+pruning:
+  method: "l1_unstructured"  # l1_unstructured, l2_unstructured, structured, magnitude, gradient
+  initial_sparsity: 0.0
+  target_sparsity: 0.5
+  pruning_step: 0.1
+  pruning_epochs:
+    - 30
+    - 60
+    - 90
+  schedule: "linear"  # linear, cubic, polynomial
+  round_to: 8  # Round pruned weights to be divisible by this
+  
+# Fine-tuning after pruning
+finetuning:
+  enabled: true
+  epochs: 30
+  learning_rate: 0.01
+  optimizer: "sgd"
+  scheduler: "cosine"
+  warmup_epochs: 2
+  gradual_unfreeze: false
+  
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "accuracy"
+    - "top5_accuracy"
+    - "flops"
+    - "params"
+    - "latency"
+    - "throughput"
+  latency_trials: 100
+  warmup_iterations: 10
+  
+# Hardware Configuration
+hardware:
+  target_profile: "gpu_nvidia_t4"
+  batch_sizes:
+    gpu_nvidia_t4: 128
+    gpu_nvidia_a100: 256
+    cpu_generic: 32
+    edge_jetson_xavier: 64
+  
+# Export Configuration
+export:
+  formats: ["onnx", "torchscript"]  # onnx, torchscript, saved_model
+  quantization: "fp16"  # none, fp16, int8
+  optimize_for_inference: true
+  
+# Logging Configuration
+logging:
+  level: "info"  # debug, info, warning, error
+  wandb_enabled: false
+  mlflow_enabled: false
+  checkpoint_interval: 10
+  
+# Paths (relative to project root)
+paths:
+  data: "./data"
+  models: "./models"
+  results: "./results"
+  logs: "./logs"
+  checkpoints: "./checkpoints"
+

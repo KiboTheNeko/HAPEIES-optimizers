@@ -1,0 +1,94 @@
+# Hardware Profiles Configuration
+# Defines target hardware specifications for optimization
+
+hardware_profiles:
+  # CPU Profile
+  cpu_generic:
+    name: "Generic CPU"
+    type: "cpu"
+    compute_units: 8
+    max_frequency_ghz: 3.5
+    memory_gb: 16
+    cache_mb: 32
+    ops_per_cycle: 16
+    precision: ["fp32", "fp16"]
+  
+  # GPU Profiles
+  gpu_nvidia_t4:
+    name: "NVIDIA T4"
+    type: "gpu"
+    vendor: "nvidia"
+    compute_units: 40
+    memory_gb: 16
+    max_frequency_ghz: 1.59
+    tensor_cores: true
+    fp16_tensor_ops: 130e9
+    fp32_tensor_ops: 65e9
+    precision: ["fp32", "fp16", "bf16"]
+  
+  gpu_nvidia_a100:
+    name: "NVIDIA A100"
+    type: "gpu"
+    vendor: "nvidia"
+    compute_units: 108
+    memory_gb: 80
+    max_frequency_ghz: 1.41
+    tensor_cores: true
+    fp16_tensor_ops: 312e9
+    fp32_tensor_ops: 156e9
+    precision: ["fp32", "fp16", "bf16", "tf32"]
+  
+  gpu_nvidia_3090:
+    name: "NVIDIA RTX 3090"
+    type: "gpu"
+    vendor: "nvidia"
+    compute_units: 82
+    memory_gb: 24
+    max_frequency_ghz: 1.70
+    tensor_cores: true
+    precision: ["fp32", "fp16"]
+  
+  # Edge/Mobile Profiles
+  edge_jetson_nano:
+    name: "Jetson Nano"
+    type: "edge"
+    vendor: "nvidia"
+    compute_units: 4
+    memory_gb: 4
+    max_frequency_ghz: 1.4
+    tensor_cores: false
+    precision: ["fp32", "fp16"]
+  
+  edge_jetson_xavier:
+    name: "Jetson Xavier NX"
+    type: "edge"
+    vendor: "nvidia"
+    compute_units: 6
+    memory_gb: 8
+    max_frequency_ghz: 1.9
+    tensor_cores: true
+    precision: ["fp32", "fp16"]
+  
+  edge_coral_tpu:
+    name: "Google Coral TPU"
+    type: "tpu"
+    vendor: "google"
+    ops_per_watt: 4e9
+    precision: ["int8"]
+  
+  # Mobile CPU (ARM)
+  mobile_arm_a78:
+    name: "ARM Cortex-A78"
+    type: "mobile_cpu"
+    compute_units: 8
+    max_frequency_ghz: 2.8
+    memory_gb: 8
+    cache_mb: 8
+    precision: ["fp32", "fp16"]
+
+# Default optimization targets
+default_profiles:
+  training: ["gpu_nvidia_t4", "cpu_generic"]
+  inference: ["gpu_nvidia_t4", "edge_jetson_xavier", "mobile_arm_a78"]
+  mobile_inference: ["edge_jetson_nano", "mobile_arm_a78", "edge_coral_tpu"]
+
