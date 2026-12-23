@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the accompanying HAPIES paper."
+title: "HAPIES research code"
+type: software
+authors:
+  - alias: KiboTheNeko
+repository-code: "https://github.com/KiboTheNeko/HAPEIES-optimizers"
+license: MIT
+preferred-citation:
+  type: article
+  title: "HAPIES: A Hardware-Aware Pruning Framework for Intelligent Edge Systems via Joint Constraint Optimization"
+  authors:
+    - given-names: Shadid
+      family-names: Al Akib
+    - given-names: Fahim
+      family-names: Hasan
+    - given-names: Quafshad Tayush
+      family-names: Nur
+    - given-names: Dewan Muhammad Inamul
+      family-names: Hoque
+    - given-names: Twisha
+      family-names: Titirsha
+    - given-names: Touhidur
+      family-names: Rahman

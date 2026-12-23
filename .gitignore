@@ -94,6 +94,9 @@ results/
 *.jpg
 *.pdf
 
+# Paper figures embedded in the documentation
+!/docs/figures/*.png
+
 # Logs
 logs/
 *.log
